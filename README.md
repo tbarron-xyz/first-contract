@@ -40,6 +40,8 @@ This project contains a minimal smart contract written in Solidity that provides
    npx hardhat compile
    ```
 
+   **Note:** If you are not running an even-numbered Node.js version, you may need to run `nvm exec 22.10.0 npx hardhat compile` instead.
+
 ## Usage
 
 ### Deploying the Contract
