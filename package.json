@@ -1,0 +1,31 @@
+{
+  "name": "first-contract",
+  "version": "1.0.0",
+  "description": "[![Solidity](https://img.shields.io/badge/Solidity-^0.8.0-blue.svg)](https://soliditylang.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)",
+  "homepage": "https://github.com/tbarron-xyz/first-contract#readme",
+  "bugs": {
+    "url": "https://github.com/tbarron-xyz/first-contract/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbarron-xyz/first-contract.git"
+  },
+  "license": "UNLICENSED",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "hardhat": "^3.0.6"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "@types/node": "^22.18.1",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "typescript": "~5.8.0",
+    "viem": "^2.37.5"
+  }
+}
