@@ -65,4 +65,27 @@ describe("WithdrawContract", async function () {
       /Must send exactly 0.001 ETH/
     );
   });
+
+  it("Should prevent reentrancy attack", async function () {
+    const [walletA, walletB] = await viem.getWalletClients();
+    const amount = 1000000000000000n;
+
+    // Deploy WithdrawContract with MaliciousWithdraw as target
+    const maliciousContract = await viem.deployContract("MaliciousWithdraw", []);
+    const withdrawContract = await viem.deployContract("WithdrawContract", [maliciousContract.address], {
+      value: amount
+    });
+
+    // Set the withdraw contract address in malicious contract
+    await maliciousContract.write.setWithdrawContract([withdrawContract.address]);
+
+    // Attempt reentrant attack should fail due to transfer reverting on reentrancy
+    await assert.rejects(
+      maliciousContract.write.attack(),
+      /Transfer failed/
+    );
+
+    // Balance should still be intact
+    assert.equal(await withdrawContract.read.balance(), amount);
+  });
 });
